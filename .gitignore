@@ -1,0 +1,9 @@
+node_modules/
+pdfs/*.pdf
+.env
+.DS_Store
+dist/
+coverage/
+
+# Vue frontend also has its own gitignore inside frontend/, but we ignore root level backend stuff too
+backend/node_modules/
