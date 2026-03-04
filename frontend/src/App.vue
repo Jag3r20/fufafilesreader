@@ -6,21 +6,28 @@ const selectedPdf = ref(null)
 const isLoading = ref(true)
 const error = ref(null)
 
-// The backend is running on port 3001
-const API_URL = 'http://localhost:3001/api/pdfs'
-const PDF_BASE_URL = 'http://localhost:3001/pdfs/'
+// Fetching from static JSON generated at build time
+const API_URL = '/pdf-list.json'
+const PDF_BASE_URL = '/pdfs/'
 
 const fetchPdfs = async () => {
   isLoading.value = true
   error.value = null
   try {
     const response = await fetch(API_URL)
-    if (!response.ok) throw new Error('Failed to fetch PDFs')
+    // Accept missing file or error nicely
+    if (!response.ok) {
+      if (response.status === 404) {
+         pdfFiles.value = [];
+         return;
+      }
+      throw new Error('Failed to fetch static PDFs array')
+    }
     const data = await response.json()
-    pdfFiles.value = data.files
+    pdfFiles.value = data.files || []
   } catch (err) {
     console.error('Error fetching PDFs:', err)
-    error.value = 'Nepodařilo se načíst seznam PDF souborů. Ujistěte se, že běží backend server.'
+    error.value = 'Nepodařilo se načíst seznam PDF souborů.'
   } finally {
     isLoading.value = false
   }

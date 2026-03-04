@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "node generate-pdf-list.cjs && vite",
+    "build": "node generate-pdf-list.cjs && vite build",
+    "preview": "node generate-pdf-list.cjs && vite preview"
   },
   "dependencies": {
     "vue": "^3.5.29"
